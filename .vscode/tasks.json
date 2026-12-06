@@ -1,0 +1,22 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Torre UCI: servidor local",
+      "type": "shell",
+      "command": "npm start",
+      "options": { "cwd": "${workspaceFolder}" },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "torre-uci",
+        "pattern": { "regexp": "^(.+):(\\d+):(.*)$", "file": 1, "line": 2, "message": 3 },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": ".*",
+          "endsPattern": "^Torre UCI lista en http://"
+        }
+      },
+      "presentation": { "reveal": "silent" }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const path=require('node:path'),test=require('node:test');
+test('Caso S01: reservar no libera la cama; confirmar recepción sí', () => {
+ const html=['index.html','src/app.js'].map(f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8')).join('\n');
+ assert.doesNotMatch(html,/\belena\b|isElena/i);
+ const raw=html.slice(html.indexOf('let missionStage='),html.indexOf("function missionChart(){"));
+ const dom={},cases=[{id:'S01'},{id:'I02'},{id:'A03'}],s={};
+ const create=()=>({value:'4',children:[],replaceChildren(){this.children=[]},append(a){this.children.push(a)}});
+ Object.assign(s,{atlasCases:cases,atlasById:{S01:cases[0]},atlasHours:()=>[24,144],atlasEntries:()=>[],atlasStop:()=>{},atlasPick:()=>s.missionRefresh(),atlasUI:()=>s.missionRefresh(),atlasCurrent:a=>s.missionState(a)||{bed:a.id==='I02'?'icu':'ed'},atlasServices:{ed:['Urgencias'],icu:['UCI'],ward:['Hospitalización']},$:(id)=>dom[id]??=create(),textC:(_,content)=>({content}),fmt:x=>x,epState:[{unitCosts:[450000,1800000,750000]}],cop:x=>x,missionChart(){},missionRecovery(){}});
+ vm.createContext(s);vm.runInContext(raw,s);
+ s.missionBegin();assert.match(dom.missionStory.textContent,/S01 lleva cuatro horas/);
+ assert.match(dom.missionBeds.children[1].content,/2\/8/);
+ dom.missionRoom.value='H-402';
+ s.missionAdvance();assert.match(dom.missionStory.textContent,/H-402.*S01 sigue en UCI/);
+ assert.match(dom.missionBeds.children[1].content,/2\/8/);
+ s.missionAdvance();assert.match(dom.missionStory.textContent,/H-402.*S01 está en hospitalización.*queda libre/);
+ assert.match(dom.missionBeds.children[1].content,/1\/8/);
+ assert.match(dom.missionCompare.textContent,/Caso S01.*\-175000/);
+ s.missionExit();assert.match(dom.missionStory.textContent,/Código Sepsis/);
+});
