@@ -14,6 +14,11 @@ const items = [
  ['Consumible de vía aérea (unidad)',1,1,0,0,0,12000]
 ];
 
+const $ = id => document.getElementById(id);
+const fmt = (value, digits = 0) => Number(value).toLocaleString('es-CO', { maximumFractionDigits: digits });
+const cop = value => '$ ' + fmt(value);
+const profiles = ['VM por tubo', 'VM por traqueostomía', 'Vasopresor', 'Estable', 'Criterio de piso'];
+
 for(const pane of document.querySelectorAll('[data-tab]')){let b=document.createElement('button');b.textContent=pane.dataset.tab;nav.append(b);b.setAttribute('aria-current',!pane.hidden);b.onclick=()=>{for(const p of document.querySelectorAll('[data-tab]'))p.hidden=p!==pane;document.body.classList.toggle("tower-mode",pane.dataset.tab==="Torre UCI");for(const n of nav.children)n.setAttribute('aria-current',n===b);if(typeof journeyReady!=='undefined'&&journeyReady&&pane.dataset.tab==='Trayectoria individual'){if(episodeIndex!==selectedCase)changeEpisode(selectedCase);else refreshEp()}}}
 function ir(nombre){[...nav.children].find(b=>b.textContent===nombre)?.click()}
 function numberField(parent,label,value,min,step='any'){let l=document.createElement('label'),i=document.createElement('input');l.textContent=label;i.type='number';i.min=min;i.step=step;i.value=value;l.append(i);parent.append(l);return i}
