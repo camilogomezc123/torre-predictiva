@@ -5,6 +5,6 @@
   "engines": { "node": ">=22" },
   "scripts": {
     "start": "node scripts/serve.mjs",
-    "test": "node --check src/app.js && node --test tests/*.test.cjs"
+    "test": "node --check src/app.js && node --check src/round-queue.js && node --test tests/*.test.cjs"
   }
 }

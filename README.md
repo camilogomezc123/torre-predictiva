@@ -20,3 +20,13 @@ Simulador educativo de trayectorias clínicas, ocupación, traslados, costos y s
 Para probar el recorrido, abre la vista del hospital, pulsa **Jugar el traslado**, reserva una habitación y confirma la recepción. La cama de UCI se libera solo al confirmar.
 
 No subas exportaciones de SIIS, historias clínicas, archivos financieros internos ni credenciales. Este proyecto no está conectado con servicios institucionales.
+
+## Qué hay que resolver hoy
+
+En **Torre UCI**, la bandeja muestra cinco pendientes de demostración: revisión clínica, traslados, estancia y costo. Abre un avatar desde su tarjeta para ver el escenario del turno en el hospital 3D. Pulsa **Volver al recorrido individual** para salir de ese escenario sin perder lo registrado en la bandeja.
+
+- **Entrega:** difiere un pendiente con responsable y hora de revisión; activa «Solo entrega de turno» para verlo. Al cerrarlo, sale de la bandeja y de la entrega, pero queda en el historial.
+- **Traslados:** prueba S01 (espera asignación) y P06 (espera recepción). El reloj separa solicitud → cama de cama → recepción. Asignar la cama no libera UCI; confirmar la recepción sí lo hace en el escenario del turno.
+- **Reloj:** «Adelantar 30 min» mueve solo la simulación. Los cambios se conservan en la misma pestaña y se pueden reiniciar. El ejercicio 3D original de traslado S01 sigue separado.
+
+Esta vista no se conecta a ORBIT/SIIS ni emite indicaciones clínicas. Usa únicamente casos y datos simulados.

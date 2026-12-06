@@ -7,6 +7,8 @@ const files = {
   '/index.html': ['index.html', 'text/html'],
   '/src/styles.css': ['src/styles.css', 'text/css'],
   '/src/app.js': ['src/app.js', 'text/javascript'],
+  '/src/round-queue.js': ['src/round-queue.js', 'text/javascript'],
+  '/src/round-queue.css': ['src/round-queue.css', 'text/css'],
 };
 const server = createServer(async (req, res) => {
   if (!['GET', 'HEAD'].includes(req.method)) {

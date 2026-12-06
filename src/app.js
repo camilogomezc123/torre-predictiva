@@ -1099,7 +1099,8 @@ function atlasRecordState(id){const log=atlasEntries(id);let bed=null,room=null;
  else{bed=null;room=e.type}}
  return {bed,room,totals,at}
 }
-function atlasCurrent(a){const m=missionState(a);if(m)return m;
+function atlasCurrent(a){const shift=globalThis.CdoRoundQueue?.atlasState(a.id);if(shift)return shift;
+ const m=missionState(a);if(m)return m;
  const entries=atlasEntries(a.id);if(entries.length){const v=atlasRecordState(a.id);return {...v,record:true,h:v.at,title:atlasServices[v.room][0],desc:atlasServices[v.room][1]}}
  const list=atlasItinerary(a);return {...(list.filter(e=>e.h<=atlasHour+1e-7).at(-1)||{room:null,bed:null,title:'Trayectoria pendiente',desc:'Faltan datos comparables para este episodio.'}),record:false}
 }
@@ -1125,7 +1126,7 @@ function atlasUI(){
  $('atlasClock').textContent='Hora '+fmt(atlasHour,1)+' del ejemplo';$('atlasNext').disabled=v.record||!next;$('atlasNext').textContent=next&&!v.record?'Siguiente: '+next.title:'Recorrido '+(v.record?'registrado':'completo');
  for(const b of $('atlasCases').children)b.setAttribute('aria-pressed',b.dataset.id===a.id);
  $('atlasPlace').textContent=a.id+' · '+a.name;$('atlasAction').textContent=v.title;$('atlasNarr').textContent=v.desc;
- $('atlasMode').textContent=v.record?'REGISTRO · HORA '+fmt(v.h,1):a.i===6&&!plan?'GUION ILUSTRATIVO':'RECORRIDO SIMULADO';
+ $('atlasMode').textContent=v.roundQueue?'TURNO SIMULADO · '+fmt(v.h,1)+' h':v.record?'REGISTRO · HORA '+fmt(v.h,1):a.i===6&&!plan?'GUION ILUSTRATIVO':'RECORRIDO SIMULADO';
  const where=v.room?atlasServices[v.room][0]:'Pendiente';$('atlasBed').textContent=v.bed&&v.bed!==v.room?'Ubicación: '+where+' · cama asignada: '+atlasServices[v.bed][0]:v.room==='cafe'?'Fuera del hospital · seguimiento ambulatorio':where;
  const itinerary=$('atlasTrail');itinerary.replaceChildren();
  if(v.record){for(const r of log){itinerary.append(textC('span','h '+fmt(r.h,1)+' · '+atlasMoveName(r.type)))}}
