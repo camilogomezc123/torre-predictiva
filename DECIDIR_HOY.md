@@ -1,0 +1,5 @@
+# Decidir hoy
+Solo demostración pública con datos inventados. No conectar a sistemas institucionales ni ingresar datos reales.
+Ejecutar npm start y abrir http://127.0.0.1:4173; npm test ejecuta las pruebas existentes y nuevas.
+La vista reutiliza la bandeja original mediante snapshot y dispatch. Las tarjetas adicionales permanecen en memoria; no hay notificaciones ni persistencia institucional. Escenario fuente ausente afecta tarjetas externas simuladas, no la ronda original. La ronda mantiene asignación y recepción como pasos separados.
+Contrato futuro (en servidor privado y autorizado): actividad ID, fecha/hora, estado, formulario canónico, respuesta por ID médico + actividad, clave aprobada y versionada, turnos por ID médico e intervalo en America/Bogota, registro y voucher independientes. No inferir excusa por turno; no inferir presencia validada del formulario. Duplicados y claves sin verificar requieren revisión. No copiar datos reales ni secretos al repositorio. Alertas urgentes permanecen en canales institucionales.
