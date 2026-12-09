@@ -453,7 +453,7 @@ $('epExport').onclick=()=>{const a=document.createElement('a');a.download='CDO_e
 $('openPatientJourney').onclick=()=>{changeEpisode(selectedCase);ir('Trayectoria individual');window.scrollTo(0,0)};
 changeEpisode(0);
 
-ir('Trayectoria individual');document.querySelector('#nav button').addEventListener('click',()=>{if(episodeIndex!==selectedCase)changeEpisode(selectedCase)});
+ir('Trayectoria individual');[...document.querySelectorAll('#nav button')].find(b=>b.textContent==='Trayectoria individual').addEventListener('click',()=>{if(episodeIndex!==selectedCase)changeEpisode(selectedCase)});
 
 // Trayectoria y decisiones comunes al edificio, la ficha y los módulos de seguimiento
 const strategyPairs=new Map();
