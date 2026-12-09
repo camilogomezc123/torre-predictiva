@@ -119,6 +119,11 @@
   // On the map, the queue is an explicitly separate, simulated shift.
   // Outside this mode the individual trajectory and original transfer exercise are untouched.
   window.CdoRoundQueue = {
+    snapshot() { return JSON.parse(JSON.stringify(state)); },
+    dispatch(action) {
+      const t=state.tasks.find(x=>x.id===action.id);
+      if(t && t.type!=='clinical' && ['defer','reopen'].includes(action.kind)) acts(t,action.kind,action);
+    },
     atlasState(code) {
       if (!mapMode) return null;
       const t = state.tasks.find(task => task.code === code);
@@ -200,6 +205,7 @@
       history.append(item);
     }
     if (!history.children.length) history.append(node('p', 'Todavía no hay pendientes cerrados.'));
+    window.dispatchEvent(new Event('cdo-round-queue-change'));
   }
   document.getElementById('queueAdvance').addEventListener('click', () => acts(null, 'advance'));
   const reset = document.getElementById('queueReset'), resetConfirm = document.getElementById('queueResetConfirm');
